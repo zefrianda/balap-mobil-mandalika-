@@ -9,8 +9,8 @@ Game penggemar, bukan produk resmi sirkuit. Sponsor dan pembalap fiktif.
 Kamu perlu akun GitHub dan akun Render.
 
 1. Ekstrak berkas ZIP ini di komputer.
-2. Di GitHub, buat repositori baru, misalnya `balap-mandalika`. Pilih **uploading an existing file**, lalu seret **isi** folder ini, termasuk folder `public`. Tekan **Commit changes**.
-3. Pastikan `package.json` dan `server.js` terlihat di halaman depan repositori, bukan di dalam folder lain.
+2. Di GitHub, buat repositori baru, misalnya `balap-mandalika`. Pilih **uploading an existing file**, lalu seret ketujuh berkas di folder ini. Tekan **Commit changes**.
+3. Pastikan `index.html`, `net.js`, `three.min.js`, `package.json`, dan `server.js` terlihat di halaman depan repositori, bukan di dalam folder lain.
 4. Di Render, pilih **New > Web Service**, lalu hubungkan repositori tadi.
 5. Isi pengaturannya:
    - Language: `Node`
@@ -43,16 +43,16 @@ Buka `http://localhost:3000/main`. Teman di Wi-Fi yang sama bisa membuka `http:/
 
 ## Hosting lain
 
-`Dockerfile` sudah tersedia untuk hosting yang menerima Docker. Syaratnya: mendukung WebSocket dan menjalankan **satu** salinan server saja, karena daftar ruang disimpan di memori. Hosting yang hanya menyajikan berkas statis tidak cukup untuk main bareng.
+Syaratnya: bisa menjalankan Node.js, mendukung WebSocket, dan menjalankan **satu** salinan server saja, karena daftar ruang disimpan di memori. Hosting yang hanya menyajikan berkas statis tidak cukup untuk main bareng.
 
 ## Isi folder
 
 | Berkas | Fungsi |
 |---|---|
 | `server.js` | Menyajikan game dan meneruskan posisi antar pemain |
-| `public/index.html` | Game |
-| `public/net.js` | Sambungan pemain ke server |
-| `public/three.min.js` | Mesin 3D Three.js, lisensi MIT |
+| `index.html` | Game |
+| `net.js` | Sambungan pemain ke server |
+| `three.min.js` | Mesin 3D Three.js, lisensi MIT |
 
 ## Keamanan
 

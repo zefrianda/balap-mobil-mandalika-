@@ -12,17 +12,22 @@ const FILES = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/net.js': ['net.js', 'text/javascript; charset=utf-8'],
   '/three.min.js': ['three.min.js', 'text/javascript; charset=utf-8'],
-  '/three-LICENSE.txt': ['three-LICENSE.txt', 'text/plain; charset=utf-8'],
 };
+// berkas dicari sejajar dengan server.js, lalu di folder public
+const find = n => [path.join(__dirname, n), path.join(__dirname, 'public', n)].find(p => fs.existsSync(p));
+const missing = Object.values(FILES).map(f => f[0]).filter(n => !find(n));
+if (missing.length) console.error('BERKAS BELUM TERUNGGAH: ' + missing.join(', '));
 const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
   if (url === '/main') { res.writeHead(302, { Location: '/#bareng' }); return res.end(); } // tautan pendek
   if (url === '/sehat') { res.writeHead(200); return res.end('ok'); }
   const f = FILES[url];
   if (!f || (req.method !== 'GET' && req.method !== 'HEAD')) { res.writeHead(404); return res.end('Tidak ditemukan'); }
+  const file = find(f[0]);
+  if (!file) { res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('Server jalan, tetapi berkas ini belum diunggah ke GitHub: ' + missing.join(', ')); }
   res.writeHead(200, { 'Content-Type': f[1], 'Cache-Control': url === '/three.min.js' ? 'public, max-age=604800' : 'no-cache', 'X-Content-Type-Options': 'nosniff' });
   if (req.method === 'HEAD') return res.end();
-  fs.createReadStream(path.join(__dirname, 'public', f[0])).pipe(res);
+  fs.createReadStream(file).on('error', () => res.destroy()).pipe(res);
 });
 
 const rooms = new Map(); // nama ruang -> Map(id pemain -> { ws, state })
@@ -72,4 +77,4 @@ wss.on('connection', ws => {
   });
 });
 setInterval(() => { for (const ws of wss.clients) { if (!ws.alive) { ws.terminate(); continue; } ws.alive = false; ws.ping(); } }, 15000);
-server.listen(PORT, () => console.log(`Balap Mandalika jalan di http://localhost:${PORT}  (main bareng: /main)`));
+server.listen(PORT, '0.0.0.0', () => console.log(`Balap Mandalika jalan di http://localhost:${PORT}  (main bareng: /main)`));
